@@ -1,0 +1,17 @@
+{
+  "name": "mahara-erp-desktop",
+  "version": "1.0.0",
+  "description": "مهارا ERP - برنامج سطح المكتب (يفتح النظام المباشر)",
+  "author": "Mahara Group",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --win nsis --x64" },
+  "devDependencies": { "electron": "33.2.0", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "com.mahara.erp.desktop",
+    "productName": "Mahara ERP",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "offline.html", "package.json", "build/icon.png"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "signAndEditExecutable": true },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Mahara ERP", "artifactName": "Mahara-ERP-Setup-${version}.exe" }
+  }
+}
